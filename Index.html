@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Minha Princesa</title>
+<style>
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+height:100vh;
+overflow:hidden;
+background: radial-gradient(circle at top,#1b0033,#000);
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}.container{ max-width:650px; padding:40px; background:rgba(0,0,0,0.6); border-radius:20px; box-shadow:0 0 30px rgba(255,0,150,0.5); animation:fade 2s ease; }
+
+h1{ color:#ff6bd6; font-size:32px; }
+
+p{ line-height:1.7; font-size:18px; }
+
+h2{ margin-top:30px; color:#ff9be8; }
+
+button{ padding:14px 28px; font-size:18px; border:none; border-radius:12px; cursor:pointer; margin:10px; transition:0.3s; }
+
+#yes{ background:#ff4da6; color:white; }
+
+#yes:hover{ transform:scale(1.1); }
+
+#no{ background:#555; color:white; }
+
+@keyframes fade{ from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+
+.star{ position:fixed; width:2px; height:2px; background:white; animation:twinkle 3s infinite; }
+
+@keyframes twinkle{ 0%{opacity:0} 50%{opacity:1} 100%{opacity:0} }
+
+.heart{ position:fixed; bottom:-20px; color:#ff4da6; font-size:20px; animation:rise 6s linear infinite; }
+
+@keyframes rise{ from{transform:translateY(0);opacity:1} to{transform:translateY(-110vh);opacity:0} }
+
+#startScreen{ position:fixed; width:100%; height:100%; background:black; display:flex; align-items:center; justify-content:center; flex-direction:column; z-index:10; }
+
+#startBtn{ padding:18px 35px; font-size:22px; background:#ff4da6; color:white; border:none; border-radius:15px; cursor:pointer; }
+
+</style>
+</head>
+<body><div id="startScreen">
+<h1>Tenho uma surpresa pra ti princesa ✨</h1>
+<button id="startBtn">Clique aqui ❤️</button>
+</div><audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio><div class="container"><h1>Oi princesa ❤️</h1><p>
+Eu fiz esse cantinho só pra ti.
+</p><p>
+Desde que tu apareceu na minha vida, tudo começou a ficar diferente.
+Os dias ficaram mais leves, o mundo ficou mais bonito.Entre todas as coisas que eu poderia admirar em alguém... foram teus olhos que me prenderam.
+
+Teus olhos têm um brilho que parece acalmar o mundo inteiro. Quando eu olho pra eles eu esqueço das coisas ruins, esqueço do barulho do mundo, e por um momento parece que só existe eu e tu.
+
+Eu poderia passar horas olhando pra eles sem me cansar, sem querer ir embora, porque ali parece que eu encontrei um lugar seguro.
+
+Tu é uma das coisas mais especiais que já entrou na minha vida. E quanto mais eu te conheço, mais eu tenho certeza de uma coisa.
+
+</p><h2>Princesa... tu aceita namorar comigo? 💖</h2><button id="yes">SIM ❤️</button> <button id="no">NÃO 😢</button>
+
+</div><script>
+
+const startBtn = document.getElementById('startBtn');
+const startScreen = document.getElementById('startScreen');
+const music = document.getElementById('music');
+
+startBtn.onclick = () => {
+startScreen.style.display='none';
+music.play();
+}
+
+const noBtn = document.getElementById('no');
+
+noBtn.addEventListener('mouseover', () => {
+const x = Math.random()*window.innerWidth;
+const y = Math.random()*window.innerHeight;
+
+noBtn.style.position='absolute';
+noBtn.style.left=x+'px';
+noBtn.style.top=y+'px';
+});
+
+const yesBtn = document.getElementById('yes');
+
+yesBtn.onclick = () => {
+alert('Agora tu é oficialmente minha princesa ❤️');
+}
+
+function createStar(){
+const star=document.createElement('div');
+star.classList.add('star');
+star.style.left=Math.random()*100+'vw';
+star.style.top=Math.random()*100+'vh';
+document.body.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},3000);
+}
+
+setInterval(createStar,100);
+
+function createHeart(){
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='❤';
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=(Math.random()*20+15)+'px';
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,400);
+
+</script></body>
+</html>
